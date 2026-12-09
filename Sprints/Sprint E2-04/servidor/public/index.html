@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1e66f5">
+  <title>Reporta</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icones/icone-192.png">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header>
+    <div class="topo">
+      <h1>Reporta</h1>
+      <span id="estado-rede" class="badge-rede">A verificar rede…</span>
+    </div>
+    <p class="subtitulo" aria-live="polite">
+      <span id="nome-sessao">Anónimo</span> ·
+      <a id="ligacao-entrar" href="/v1/auth/github/inicio">Entrar com GitHub</a>
+      <button type="button" id="btn-sair" class="btn-secundario" hidden>Sair</button>
+    </p>
+    <p class="subtitulo">Dispositivo: <code id="id-cidadao">…</code> · <a href="/swagger">Swagger API</a></p>
+  </header>
+
+  <main>
+    <section class="bloco">
+      <h2>Nova comunicação</h2>
+      <form id="form-ocorrencia" novalidate>
+        <label for="campo-categoria">Categoria</label>
+        <select id="campo-categoria" required></select>
+
+        <label for="campo-descricao">Descrição (10 a 500 caracteres)</label>
+        <textarea id="campo-descricao" rows="3" minlength="10" maxlength="500" required placeholder="Descreva o problema na via pública…"></textarea>
+
+        <label for="campo-fotografia">Fotografia (opcional, reduzida até 300 KB)</label>
+        <input id="campo-fotografia" type="file" accept="image/*" capture="environment">
+        <p id="info-foto" class="texto-ajuda"></p>
+        <img id="previsualizacao-foto" alt="Pré-visualização da fotografia" hidden>
+
+        <div class="bloco-gps">
+          <div class="linha-gps">
+            <span>Localização</span>
+            <button type="button" id="btn-gps" class="btn-secundario">Atualizar GPS</button>
+          </div>
+          <p id="info-localizacao" class="info-gps">A obter localização…</p>
+          <p id="aviso-mapa" class="texto-ajuda" hidden></p>
+          <div id="mapa-localizacao" hidden></div>
+        </div>
+
+        <p id="mensagem-formulario" class="msg-form" hidden></p>
+        <button type="submit" class="btn-primario">Comunicar ocorrência</button>
+      </form>
+
+      <section id="secao-candidatas" class="candidatas" hidden>
+        <h3>Ocorrências semelhantes nas proximidades</h3>
+        <div id="lista-candidatas"></div>
+      </section>
+    </section>
+
+    <section class="bloco">
+      <h2>As minhas comunicações</h2>
+      <div id="lista-minhas"></div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="bd.js"></script>
+  <script src="formulario.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
