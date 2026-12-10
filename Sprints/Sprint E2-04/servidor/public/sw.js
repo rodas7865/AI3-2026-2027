@@ -1,6 +1,6 @@
 importScripts('/bd.js', '/sincronizacao.js');
 
-const CACHE_INTERFACE = 'interface-v2';
+const CACHE_INTERFACE = 'interface-v5';
 const FICHEIROS_INTERFACE = [
   '/',
 '/index.html',

@@ -572,6 +572,18 @@ window.addEventListener('DOMContentLoaded', async () => {
   cidadaoAtual = await window.ReportaBD.obterOuCriarCidadao();
   document.getElementById('id-cidadao').textContent = idCurto(cidadaoAtual);
   document.getElementById('btn-sair').addEventListener('click', sair);
+
+  // Pede armazenamento persistente (o browser pode recusar) e regista o resultado
+  if (navigator.storage && navigator.storage.persist) {
+    try {
+      const jaPersistente = await navigator.storage.persisted();
+      const concedido = jaPersistente || (await navigator.storage.persist());
+      console.log('navigator.storage.persist():', concedido);
+      await window.ReportaBD.guardarMeta('persistencia', { concedido, em: new Date().toISOString() });
+    } catch (erro) {
+      console.warn('Não foi possível pedir armazenamento persistente:', erro);
+    }
+  }
   await atualizarSessao();
   const resultadoAuth = new URLSearchParams(location.search).get('auth');
   if (resultadoAuth) {

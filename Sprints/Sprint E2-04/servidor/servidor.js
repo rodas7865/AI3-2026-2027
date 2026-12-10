@@ -80,3 +80,5 @@ module.exports = {
   ocorrencias: estado.ocorrencias,
   categorias: estado.categorias
 };
+
+

@@ -3,11 +3,11 @@ const estado = require('../estado');
 const utilitarios = require('../utilitarios');
 
 const router = express.Router();
-const ADMIN_TOKEN = process.env.ADMIN_TOKEN || 'mudar-isto';
+const ADMIN_TOKEN = process.env.ADMIN_TOKEN;
 
 router.patch('/:id', async (req, res, next) => {
   try {
-    if (req.get('X-Admin-Token') !== ADMIN_TOKEN) {
+    if (!ADMIN_TOKEN || req.get('X-Admin-Token') !== ADMIN_TOKEN) {
       return utilitarios.erro(res, 403, 'token-invalido', 'X-Admin-Token em falta ou inválido');
     }
     const id = req.params.id;
